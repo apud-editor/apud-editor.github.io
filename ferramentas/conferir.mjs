@@ -9,7 +9,7 @@ import { chromium, request } from "playwright";
 import { servir } from "./servidor.mjs";
 
 const INSTALADOR = "https://github.com/apud-editor/apud/releases/latest/download/Apud-Editor-instalador.exe";
-const RODAPE = ["https://github.com/apud-editor/apud/issues", "https://github.com/apud-editor/apud"];
+const RODAPE = ["https://github.com/apud-editor/apud"];
 const LARGURAS = [1360, 1000, 390];
 
 const local = process.argv[2] ? null : await servir();
@@ -119,7 +119,7 @@ try {
   exigir((await animada.evaluate(() => document.getAnimations().length)) > 0, "a colmeia perdeu a animação");
   await animada.context().close();
 
-  // O instalador e os links do rodapé respondem.
+  // O instalador e o link do rodapé respondem.
   const pedidos = await request.newContext({ proxy });
   const instalador = await pedidos.head(INSTALADOR, { timeout: 60000 });
   const nome = instalador.headers()["content-disposition"] ?? "";
