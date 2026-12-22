@@ -1,0 +1,22 @@
+# Roda a conferência do site em todo pull request. À mão (Actions › Conferir o site ›
+# Run workflow), confere o site que está no ar.
+name: Conferir o site
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: ferramentas
+      - run: npx playwright install --with-deps chromium
+        working-directory: ferramentas
+      - run: npm run conferir -- ${{ github.event_name == 'workflow_dispatch' && 'https://apud-editor.github.io/' || '' }}
+        working-directory: ferramentas

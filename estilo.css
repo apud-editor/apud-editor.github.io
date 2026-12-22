@@ -1,0 +1,102 @@
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fontes/IBMPlexSans-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(fontes/IBMPlexSans-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(fontes/IBMPlexSans-600-normal.woff2) format("woff2")}
+:root{--papel:#fcfcfc;--texto:#262626;--texto-2:#545454;--linha:#e5e5e5;--tinta:#201e19;--mel:#e8a200}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--texto);font:18px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2,h3{font-weight:600}
+[hidden]{display:none!important}
+.miolo{max-width:1200px;margin:0 auto;padding-inline:24px}
+a{color:var(--tinta)}a:hover{color:#454545}
+a:focus-visible,button:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+
+.alto{position:relative;color:var(--tinta)}
+.colmeia{position:absolute;top:0;right:0;width:46%;height:580px}
+.colmeia svg{width:100%;height:100%;display:block}
+.abertura{position:relative;padding-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+.logo{height:60px;width:auto;margin-bottom:38px}
+h1{font-size:clamp(43px,6.4vw,88px);line-height:1;letter-spacing:-.035em}
+.frase{font-size:21px;line-height:1.5;max-width:27em;color:var(--texto-2);text-wrap:pretty}
+.acao{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.acao p{font-size:16px;line-height:1.45;font-weight:500;color:var(--texto-2)}
+.baixar{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 28px;border-radius:10px;background:var(--tinta);color:#fff;font-size:19px;font-weight:600;text-decoration:none}
+.baixar:hover{background:#454545;color:#fff}
+
+.comparar{position:relative;padding-block:88px 72px;display:flex;flex-direction:column;gap:24px;color:var(--tinta)}
+.escolha{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font-size:20px;font-weight:600}
+.escolha div{display:flex;gap:4px;padding:4px;border-radius:12px;background:#ececec}
+.escolha button{min-width:92px;min-height:46px;padding:0 20px;border:0;border-radius:9px;font:inherit;font-size:18px;color:var(--tinta);background:transparent;cursor:pointer}
+.escolha button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(20,20,20,.14)}
+.palco{display:flex;align-items:flex-start}
+figure{display:flex;flex-direction:column;gap:16px}
+figure div{overflow:hidden;background:#fff}
+figure img{width:100%;height:auto;display:block}
+figcaption{font-size:17px;font-weight:600;color:var(--texto)}
+.janela{flex:0 0 66.6%}
+.janela div{border-radius:12px;box-shadow:0 0 0 1px rgba(32,30,25,.16),0 24px 60px -12px rgba(20,20,20,.3)}
+.folha{flex:0 0 43.4%;margin:10.5% 0 0 -10%;position:relative}
+.folha div{box-shadow:0 0 0 1px #d6d6d6,0 24px 60px -12px rgba(20,20,20,.34)}
+
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.025em}
+.normas{padding-block:88px 120px;display:flex;flex-direction:column;gap:44px}
+.normas h2{max-width:17em;text-wrap:balance}
+table{width:100%;border-spacing:0;text-align:left;font-size:23px;line-height:1.4}
+th,td{padding:26px 32px 26px 0;vertical-align:top;border-bottom:1px solid var(--linha)}
+th:last-child,td:last-child{padding-right:0}
+thead th{padding-block:0 14px;border-bottom:2px solid var(--texto);font-size:16px;font-weight:500;color:var(--texto-2)}
+thead th:nth-child(1){width:17%}thead th:nth-child(2){width:29%}
+th[scope=row]{padding-right:24px;font-size:20px;line-height:1.6;font-weight:600}
+td{font-family:"Times New Roman","Liberation Serif",Times,serif}
+tbody tr:last-child>*{border:0;padding-bottom:0}
+.par,.colunas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+.par{gap:10px 72px;align-items:baseline;padding:34px 0;border-top:1px solid var(--linha)}
+h3{font-size:clamp(25px,2.6vw,32px);line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+.par p{font-size:20px;line-height:1.55;color:var(--texto-2);text-wrap:pretty}
+.estilos{gap:12px 72px;padding:40px 0 0}
+
+.citar{background:#161616;color:#eee}
+.colunas{gap:48px 72px;align-items:center}
+.citar .miolo{padding-block:104px}
+.citar h2{color:#fff}
+.citar h2 span{display:block;font-size:clamp(170px,21vw,290px);line-height:1.02;font-weight:500;letter-spacing:0;margin:0 0 .13em -.05em}
+.citar .miolo>div{display:flex;flex-direction:column;gap:8px}
+.citar p{max-width:26em;font-size:20px;line-height:1.55;color:#b6b6b6;text-wrap:pretty}
+.citar img{width:100%;height:auto;display:block}
+.duvidas{padding-block:104px 112px}
+.duvidas .par:first-child{border:0;padding-top:0}
+.duvidas .par:last-child{padding-bottom:0}
+
+.mel{background:var(--mel);color:var(--tinta)}
+.mel .colunas{padding-block:96px 72px;align-items:start}
+.instalar{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.instalar h2{font-size:clamp(43px,5.6vw,76px);line-height:1;letter-spacing:-.035em}
+.instalar p{max-width:25em;line-height:1.55;text-wrap:pretty}
+ol{padding-left:1.5em;display:flex;flex-direction:column;gap:26px;font-size:21px;line-height:1.5}
+li{padding-left:10px}
+strong{font-weight:600}td strong{font-weight:700}
+footer{padding-bottom:36px;font-size:16px}
+footer div{border-top:1px solid;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 28px}
+footer a{font-weight:600;text-underline-offset:3px}
+
+@media (max-width:860px){
+.colmeia{position:relative;width:auto;height:auto;aspect-ratio:2700/1302}
+.palco{flex-direction:column;gap:28px}
+.janela,.folha{flex:none;width:100%;margin:0}
+table{font-size:16px}
+thead th{font-size:13px}
+thead th:nth-child(1){width:26%}
+th[scope=row]{font-size:14px;padding-right:8px}
+td:nth-child(2),thead th:nth-child(2){padding-right:14px}
+}
+@media (prefers-reduced-motion:no-preference){
+.colmeia use{animation:escreve .42s cubic-bezier(.2,.8,.2,1) var(--d) backwards}
+.colmeia use:nth-of-type(2){animation-delay:calc(var(--d) + .13s)}
+.colmeia use:nth-of-type(3){animation-delay:calc(var(--d) + .26s)}
+.colmeia use:nth-of-type(4){animation-delay:calc(var(--d) + .39s)}
+.colmeia use:nth-of-type(5){animation-delay:calc(var(--d) + .52s)}
+.colmeia circle{animation:pousa .3s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .8s) backwards}
+}
+@keyframes escreve{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes pousa{from{opacity:0}to{opacity:1}}

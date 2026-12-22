@@ -1,0 +1,14 @@
+{
+  "name": "apud-editor-site-ferramentas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fotos": "node fotos.mjs",
+    "compartilhar": "node compartilhar.mjs",
+    "conferir": "node conferir.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "playwright": "^1.50.0"
+  }
+}
