@@ -15,7 +15,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tinta);outline-offs
 .colmeia{position:absolute;top:0;right:0;width:46%;height:580px}
 .colmeia svg{width:100%;height:100%;display:block}
 .abertura{position:relative;padding-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:26px}
-.logo{height:68px;width:auto;margin-bottom:30px}
+.logo{height:60px;width:auto;margin-bottom:38px}
 h1{font-size:clamp(43px,6.4vw,88px);line-height:1;letter-spacing:-.035em}
 .frase{font-size:21px;line-height:1.5;max-width:27em;color:var(--texto-2);text-wrap:pretty}
 .acao{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
@@ -80,12 +80,8 @@ footer div{border-top:1px solid;padding-top:22px;display:flex;flex-wrap:wrap;jus
 footer nav{display:flex;flex-wrap:wrap;gap:10px 28px}
 footer a{font-weight:600;text-underline-offset:3px}
 
-@media (max-width:1240px){.larga{display:none}}
 @media (max-width:860px){
-.colmeia{position:relative;width:auto;height:auto;aspect-ratio:2700/1560}
-.larga{display:inline}
-.troca{display:none}
-.acesa{transform:translate(1618px,735px) scale(.905)}
+.colmeia{position:relative;width:auto;height:auto;aspect-ratio:2700/1302}
 .palco{flex-direction:column;gap:28px}
 .janela,.folha{flex:none;width:100%;margin:0}
 table{font-size:16px}
@@ -99,18 +95,8 @@ td:nth-child(2),thead th:nth-child(2){padding-right:14px}
 .colmeia use:nth-of-type(2){animation-delay:calc(var(--d) + .13s)}
 .colmeia use:nth-of-type(3){animation-delay:calc(var(--d) + .26s)}
 .colmeia use:nth-of-type(4){animation-delay:calc(var(--d) + .39s)}
-.pingo{transform-box:fill-box;transform-origin:top;animation:escorre .5s cubic-bezier(.45,.05,.55,.95) calc(var(--d) + .75s) backwards}
-.acesa circle{transform-box:fill-box;transform-origin:center;animation:gota .85s linear calc(var(--d) + 1.25s) backwards}
+.colmeia use:nth-of-type(5){animation-delay:calc(var(--d) + .52s)}
+.colmeia circle{animation:pousa .3s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .8s) backwards}
 }
 @keyframes escreve{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes escorre{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes gota{
-0%{opacity:0;fill:var(--mel);transform:translateY(-236px) scale(.72);animation-timing-function:step-start}
-1%{opacity:1;fill:var(--mel);transform:translateY(-236px) scale(.72);animation-timing-function:cubic-bezier(.5,0,.85,.5)}
-24%{fill:var(--mel);transform:translateY(-140px) scale(.8,.94);animation-timing-function:cubic-bezier(.4,.2,.8,.7)}
-42%{fill:var(--tinta);transform:none;animation-timing-function:ease-out}
-50%{transform:translateY(17px) scale(1.12,.82);animation-timing-function:ease-in-out}
-66%{transform:translateY(-6px) scale(.96,1.06);animation-timing-function:ease-in-out}
-82%{transform:translateY(2px) scale(1.02,.98);animation-timing-function:ease-in-out}
-100%{fill:var(--tinta);transform:none}
-}
+@keyframes pousa{from{opacity:0}to{opacity:1}}
