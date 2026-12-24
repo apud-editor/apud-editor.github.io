@@ -71,7 +71,7 @@ async function conferirNorma(tela, norma, onde) {
   }));
   const botoes = ["abnt", "apa"].map((n) => `${n}=${n === norma}`);
   exigir(`${estado.botoes}` === `${botoes}`, `${onde}: aria-pressed errado: ${estado.botoes}`);
-  exigir(`${estado.imagens}` === `imagens/editor-${norma}.webp,imagens/pagina-${norma}.webp`, `${onde}: imagens erradas em ${norma}: ${estado.imagens}`);
+  exigir(`${estado.imagens}` === `imagens/tela-${norma}.webp`, `${onde}: imagens erradas em ${norma}: ${estado.imagens}`);
 }
 
 async function conferirAcessibilidade(tela, onde) {

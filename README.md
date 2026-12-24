@@ -6,15 +6,18 @@ A página em <https://apud-editor.github.io/>. O programa mora em
 É uma página só, sem montagem: o GitHub Pages publica os arquivos da raiz do
 `main` como estão.
 
-## Refazer as fotos
+## Refazer a marca e as fotos
 
 As fotos são do programa de verdade. Numa cópia do programa já com `npm ci`:
 
 ```sh
 cd ferramentas
 npm ci
-npm run fotos -- ../../apud     # as cinco fotos
-npm run compartilhar            # a imagem que aparece ao compartilhar o link
+npm run marca -- ../../apud            # o logo, a colmeia do alto e o movimento do mel
+npm run fotos -- ../../apud            # a lista do "@"
+npm run fotos-anotar -- ../../apud     # as duas das anotações
+npm run fotos-funcoes -- ../../apud    # a tela do alto e os quatro cartões
+npm run compartilhar                   # a imagem que aparece ao compartilhar o link
 ```
 
 O trabalho que aparece nelas está em `ferramentas/trabalho-do-exemplo.mjs`.

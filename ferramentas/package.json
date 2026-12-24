@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "marca": "node marca.mjs",
     "fotos": "node fotos.mjs",
+    "fotos-anotar": "node fotos-anotar.mjs",
+    "fotos-funcoes": "node fotos-funcoes.mjs",
     "compartilhar": "node compartilhar.mjs",
     "conferir": "node conferir.mjs"
   },
