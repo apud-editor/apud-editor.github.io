@@ -1,4 +1,5 @@
-// Traz a marca do programa para o site: o logo.svg, a colmeia do alto (index.html) e o movimento do mel (fim do estilo.css).
+// Traz a marca do Apud Editor para o site: o logo, o ícone e a palavra da barra (imagens/), a colmeia das duas páginas em que
+// ela aparece (index.html e editor/index.html) e o movimento do mel (fim do estilo.css). A marca do PDF Reader não passa por aqui.
 //   npm run marca -- <pasta do programa, já com npm ci>
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -17,6 +18,8 @@ const inteiro = (d) => d.replace(/-?\d+\.\d+/g, (n) => Math.round(Number(n)));
 const { caixa, favo, nome } = LOGO_HORIZONTAL;
 const bolinha = (cor) => `<circle cx="${ABELHA.cx}" cy="${ABELHA.cy}" r="${ABELHA.r}" fill="${cor}"/>`;
 writeFileSync(site("imagens/logo.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${caixa.x} ${caixa.y} ${caixa.largura} ${PE_DE_EDITOR - caixa.y}" width="${caixa.largura}" height="${PE_DE_EDITOR - caixa.y}"><g transform="${favo}">${LINHAS_DO_FAVO.map((d) => `<path d="${d}" fill="${MEL}"/>`).join("")}${bolinha(TINTA)}</g><path transform="${nome}" d="${LETRAS_DO_NOME}" fill="${TINTA}"/><path d="${LETRAS_DE_EDITOR}" fill="${EDITOR}"/></svg>\n`);
+writeFileSync(site("imagens/icone-editor.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -668 853 810"><g transform="${favo}">${LINHAS_DO_FAVO.map((d) => `<path d="${d}" fill="${MEL}"/>`).join("")}${bolinha(TINTA)}</g></svg>\n`);
+writeFileSync(site("imagens/apud.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="1090 -723 2434 938" width="2434" height="938"><path transform="${nome}" d="${LETRAS_DO_NOME}" fill="${TINTA}"/></svg>\n`);
 
 // Os favos claros são inteiros: a 2ª, a 3ª e a 4ª linhas deles não abrem espaço para o mel. Só o último favo pinga.
 const INTEIRAS = [
@@ -32,8 +35,12 @@ const colmeia = `<div class="colmeia" aria-hidden="true"><svg viewBox="0 0 2700 
 ${claros.map(([x, y, classe], i) => `${grupo(x, y, classe, i, CLARO)}<use href="#l0"/><use href="#l1"/><use href="#l2"/><use href="#l3"/></g>`).join("\n")}
 ${grupo(1618, 1459, "acesa", claros.length, MEL)}<use href="#l0"/><path class="pingo" d="${inteiro(LINHAS_DO_FAVO[1])}"/><use href="#m2"/><use href="#m3"/>${bolinha(TINTA)}</g>
 </svg></div>`;
-const pagina = readFileSync(site("index.html"), "utf8");
-writeFileSync(site("index.html"), pagina.replace(/<div class="colmeia"[\s\S]*?<\/svg><\/div>/, () => colmeia));
+// Na entrada, a colmeia é menor e mora no canto do painel do Editor.
+const pequeno = (x, y, i, cor, miolo, classe = "") => `<g transform="translate(${x} ${y}) scale(.16)"><g${classe} style="--d:${(i * 0.12).toFixed(2)}s" fill="${cor}">${miolo}</g></g>`;
+const poucos = [[579, -104], [468, -168], [468, -40], [579, 24], [357, -104], [579, 152]];
+const naEntrada = `<div class="colmeia"><svg viewBox="0 0 640 340" aria-hidden="true"><defs>${linhas}${partidas}</defs>${poucos.map(([x, y], i) => pequeno(x, y, i, CLARO, '<use href="#l0"/><use href="#l1"/><use href="#l2"/><use href="#l3"/>')).join("")}${pequeno(468, 88, poucos.length, MEL, `<use href="#l0"/><path class="pingo" d="${inteiro(LINHAS_DO_FAVO[1])}"/><use href="#m2"/><use href="#m3"/>${bolinha(TINTA)}`, ' class="acesa"')}</svg></div>`;
+for (const [arquivo, desenho] of [["editor/index.html", colmeia], ["index.html", naEntrada]])
+  writeFileSync(site(arquivo), readFileSync(site(arquivo), "utf8").replace(/<div class="colmeia"[\s\S]*?<\/svg><\/div>/, () => desenho));
 
 const PASSOS = 14;
 const mel = Array.from({ length: PASSOS }, (_, i) => `${+((i * 100) / PASSOS).toFixed(3)}%{d:path("${inteiro(melEntrando(i / PASSOS))}")}`);
@@ -60,4 +67,4 @@ ${queda.join("\n")}
 `;
 const estilo = readFileSync(site("estilo.css"), "utf8");
 writeFileSync(site("estilo.css"), estilo.replace(/@media \(prefers-reduced-motion:no-preference\)[\s\S]*$/, () => movimento));
-console.log("imagens/logo.svg, index.html e estilo.css");
+console.log("imagens/logo.svg, icone-editor.svg e apud.svg, index.html, editor/index.html e estilo.css");

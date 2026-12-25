@@ -1,0 +1,178 @@
+/* A barra, a entrada, as dúvidas, a ajuda para instalar e a página do Apud PDF Reader. O que é comum às três está em estilo.css. */
+:root{--cena:#fbe9bd;--cinza:#f1f0ee}
+html{scroll-padding-top:88px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button.baixar{border:0;font-family:inherit;cursor:pointer}
+
+/* A barra do alto, que fica à mão enquanto a página rola */
+.barra{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linha)}
+.barra .miolo{display:flex;align-items:center;gap:28px;height:68px}
+.casa{display:block;padding:8px 0}
+.casa img{display:block;height:30px;width:auto}
+.programas{display:flex;gap:4px;font-size:17px;font-weight:600}
+.programas a,.ajuda a{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;border-radius:9px;text-decoration:none;white-space:nowrap}
+.programas a:hover,.ajuda a:hover{background:var(--cinza);color:var(--tinta)}
+.programas a[aria-current]{background:#ececec}
+.programas img{height:25px;width:auto}
+.ajuda{display:flex;gap:4px;margin-left:auto;font-size:16px;font-weight:500}
+.barra .baixar{min-height:44px;padding:0 20px;font-size:16px;border-radius:9px}
+
+/* A entrada */
+.chegada{padding-top:44px}
+.entrada .miolo{max-width:1280px}
+.entrada h1{font-size:clamp(36px,4.9vw,64px);color:var(--tinta)}
+.chegada>.frase{margin-top:16px;text-wrap:balance}
+.paineis{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1.54%;margin-top:40px;color:var(--tinta)}
+.painel{position:relative;height:760px;overflow:hidden;border-radius:20px;background:var(--cinza)}
+.para-ler{background:var(--cena)}
+.painel>.colmeia,.painel>.jardim{position:absolute;inset:0 0 auto;width:auto;height:auto;aspect-ratio:640/340}
+.painel .colmeia svg,.painel .jardim svg{display:block;width:100%;height:auto;overflow:visible}
+.entrada .acesa{transform:none}
+.voando{position:absolute;inset:0 0 auto;width:100%;height:auto;overflow:visible;pointer-events:none}
+.dizer{position:relative;padding:34px 36px 0;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.painel .logo{display:block;height:56px;margin:0}
+.para-ler .logo{height:72px;margin:-10px 0 -6px}
+.dizer .frase{max-width:18.5em;min-height:4.5em;font-size:20px}
+.para-ler .frase,.leitor .frase,.leitor .acao p{color:#4a3a22}
+.dizer .acao{gap:8px 20px}.dizer .baixar{min-height:56px;padding:0 22px;font-size:18px}
+.ver{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+.amostra{position:relative;margin:32px 0 0 36px}
+.amostra .janela{width:calc(100% - 36px)}
+.escrever .janela{aspect-ratio:1390/1230}
+.escrever .janela img{width:172.7%;max-width:none}
+.amostra .janela.folha{position:absolute;right:16px;top:206px;width:46%;aspect-ratio:722/914;border-radius:6px}
+.escrever .folha img{width:277%;margin:-33.5% 0 0 -164.5%}
+
+.fazer{padding-block:112px 120px}
+.listas{display:grid;grid-template-columns:1fr 1fr;gap:56px 72px;margin-top:52px}
+.listas h3{display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:0;padding-bottom:16px;border-bottom:2px solid var(--texto)}
+.listas h3 img{height:30px}
+.listas ul{list-style:none;margin:0;padding:0}
+.listas li{padding:0;border-bottom:1px solid var(--linha)}
+.listas a{display:block;padding:15px 0;font-size:20px;line-height:1.4;text-decoration:none}
+.listas a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* As dúvidas */
+.duvidas{padding-block:0 120px;display:grid;grid-template-columns:34% 1fr;gap:32px}
+.duvidas details{border-bottom:1px solid var(--linha)}
+.duvidas details:first-child{border-top:1px solid var(--linha)}
+.duvidas summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 4px 19px 0;font-size:21px;line-height:1.35;font-weight:600;cursor:pointer;list-style:none}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary::after{content:"";flex:none;width:11px;height:11px;margin-top:-6px;border:solid var(--tinta);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.duvidas [open] summary::after{margin-top:6px;transform:rotate(225deg)}
+.duvidas summary:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.duvidas details p{max-width:34em;padding:0 40px 24px 0;font-size:19px;color:var(--texto-2);text-wrap:pretty}
+
+/* Instalar: a faixa do fim e a janela que abre depois do clique */
+.mel ol{gap:22px}
+.aviso{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin-top:18px;font-size:13px;line-height:1.3;color:var(--tinta)}
+.aviso>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:148px;padding:14px;border-radius:8px;background:#fff}
+.aviso b{font-size:14px;line-height:1.25;font-weight:600}
+.aviso i{width:92%;height:6px;border-radius:3px;background:#e5e5e5}.aviso i+i{width:60%}
+.aviso u{padding:3px 9px;margin-left:-3px;border-radius:7px;font-weight:600;text-decoration:none;box-shadow:0 0 0 2px var(--tinta)}
+.aviso s{margin-top:auto;align-self:flex-end;padding:3px 8px;border-radius:5px;background:#ececec;color:var(--texto-2);text-decoration:none}
+.aviso div+div u{margin:auto 0 0;align-self:flex-end}
+.baixando{width:min(620px,calc(100vw - 32px));padding:0;border:0;border-radius:18px;background:#fff;color:var(--tinta);box-shadow:0 32px 80px -16px rgba(20,20,20,.5)}
+.baixando::backdrop{background:rgba(20,20,20,.45)}
+.baixando>div{padding:32px 34px;display:flex;flex-direction:column;gap:24px}
+.baixando h2{font-size:32px}
+.baixando ol{gap:20px;font-size:18px}
+.baixando .aviso>div{background:var(--cinza)}.baixando .aviso i{background:#dcdad6}.baixando .aviso s{background:#e1dfdb}
+.baixando .baixar{min-height:48px;font-size:17px}
+.baixando a{font-weight:600;text-underline-offset:4px}
+
+/* O PDF Reader */
+.leitor{background:var(--cena)}
+.leitor .logo{height:76px}
+.jardim{position:absolute;right:0;bottom:0;width:min(62vw,860px);aspect-ratio:1290/560;overflow:hidden}
+.jardim svg{display:block;width:100%;height:100%}
+.leitor .abertura{padding-bottom:56px}
+.abertura .logo{margin-bottom:20px}
+.paginas{padding-block:0 72px;background:linear-gradient(var(--cena) 220px,transparent 0)}
+.paginas .miolo{width:100%;display:flex;flex-direction:column;align-items:center;gap:30px}
+.janela{overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(32,30,25,.16),0 24px 60px -12px rgba(20,20,20,.34)}
+.janela img{display:block;width:100%;height:auto}
+.grifar{padding-block:88px 128px;display:flex;flex-direction:column;gap:52px}
+.grifar h2,.cobrir h2{font-size:clamp(38px,5.6vw,76px);line-height:1.12;letter-spacing:-.035em}
+.grifar h2{line-height:1.36}
+.grifar p,.tarefas p{margin-top:20px;font-size:21px;color:var(--texto-2)}
+mark{color:inherit;padding:0 .12em;margin-left:-.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.verde{background:#cfe8ca}.rosa{background:#f7cfe2}.amarelo{background:#fbe5a3}
+.tarefas{background:var(--cinza);padding-block:104px 112px}
+.tarefas .miolo{display:flex;flex-direction:column;gap:56px}
+.tarefas h2{max-width:15em;text-wrap:balance}
+.tarefas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:44px 12px}
+.tarefas li{padding:0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-size:17px;line-height:1.3;font-weight:600}
+.tarefas li img{width:104px;height:104px}
+.cobrir{padding-block:128px;display:flex;flex-direction:column;gap:32px}
+.tarja{display:inline-block;width:calc(var(--n)*1em);height:.82em;background:#161616;vertical-align:-.06em}
+.tarja span{position:absolute;opacity:0}
+.cobrir .baixo{display:flex;flex-direction:column;gap:52px}
+.cobrir p{max-width:34em;font-size:21px;line-height:1.5;color:var(--texto-2);text-wrap:pretty}
+.escaneado .miolo>div{gap:20px}
+.escaneado .colunas{grid-template-columns:36% 1fr}
+.escaneado h2{font-size:clamp(38px,5vw,66px);line-height:1.05;text-wrap:balance}
+.perto{overflow:hidden;aspect-ratio:1.32;border-radius:12px;box-shadow:0 0 0 1px #3a3a3a}
+.escaneado .perto img{width:136%;max-width:none;margin-left:-23%}
+/* Nos cartões, as fotos aparecem de perto: só a parte de que o cartão fala. */
+.formulario img{width:118%;max-width:none;margin-left:-9%}
+.estante img{width:150%;max-width:none;margin-left:-29%}
+.para-o-word img{width:118%;max-width:none;margin-left:-16.5%}
+
+@media (min-width:861px) and (max-width:1240px){.leitor .voo{display:none}}
+@media (max-width:1040px){
+.ajuda{display:none}
+.barra .baixar{margin-left:auto}
+.dizer{padding-inline:26px}.amostra{margin-left:26px}.amostra .janela{width:calc(100% - 26px)}
+.dizer .frase{max-width:min(18.5em,68%)}
+}
+@media (max-width:1240px){.dizer .acao{flex-direction:column;align-items:flex-start;gap:8px}}
+@media (max-width:860px){
+.barra .miolo{gap:14px;height:60px}
+.casa img{height:24px}
+.programas{font-size:15px;gap:2px;margin-left:auto}
+.programas a{padding:0 9px;gap:7px}
+.programas img{height:21px}
+.barra .baixar{display:none}
+.chegada{padding-top:30px}
+.paineis{grid-template-columns:100%;gap:18px;margin-top:28px}
+.painel{height:auto;max-height:660px}
+.voando{display:none}
+.painel>.colmeia,.painel>.jardim{max-width:560px;left:auto;width:92%}
+.amostra .janela.folha{top:47%}
+.painel .logo{height:46px}.para-ler .logo{height:60px}
+.dizer{padding:26px 22px 0}
+.dizer .frase{max-width:19em;font-size:19px}
+.amostra{margin:24px 0 0 22px}.amostra .janela{width:calc(100% - 22px)}
+.fazer{padding-block:72px 80px}
+.listas{grid-template-columns:100%;margin-top:32px}
+.duvidas{grid-template-columns:100%;padding-bottom:80px}
+.jardim{position:relative;width:100%}
+.leitor .abertura{padding-bottom:44px}
+.leitor .logo{height:62px}
+.tarefas ul{grid-template-columns:repeat(3,1fr);gap:32px 8px}
+.tarefas li{font-size:15px}
+.tarefas li img{width:80px;height:80px}
+.escaneado .colunas{grid-template-columns:100%}
+/* Uma janela inteira não se lê num celular: a foto fica mais alta e mostra a parte do texto. */
+.tela img,.grifar .janela img,.cobrir .janela img{aspect-ratio:1/1.08;object-fit:cover;object-position:0 0}
+.paginas .tela img{object-position:72% 0}
+.grifar .janela img{object-position:8% 100%}
+.cobrir .janela img{object-position:14% 0}
+.baixando>div{padding:24px 22px}
+}
+@media (max-width:480px){.aviso{grid-template-columns:100%}.aviso>div{min-height:128px}}
+@media (max-width:380px){.programas img{display:none}}
+
+/* No celular, conhecer vem antes: baixar não serve ali. */
+.celular .dizer .baixar{display:none}
+.celular .ver{min-height:52px;padding:0 24px;border-radius:10px;background:var(--tinta);color:#fff;text-decoration:none}
+.celular .baixar{font-size:18px}
+
+@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.voo{animation:desenha 1.5s cubic-bezier(.4,0,.3,1) .2s backwards}
+.abelha{animation:chega 1.5s cubic-bezier(.4,0,.3,1) .2s backwards}
+}
+@keyframes desenha{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px 0 -20px 0)}}
+@keyframes chega{from{opacity:0;transform:translate(-300px,120px)}30%{opacity:1}to{transform:none}}
